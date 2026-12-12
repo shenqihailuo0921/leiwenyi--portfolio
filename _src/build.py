@@ -495,7 +495,7 @@ def w_chengfeng():
         ('cf-script-720.webp', 1280, 1707, '', '《乘风 2026》一公上半场 · 直播台本（2026.04.10 最终直播版本，观众组用）。'),
         ('cf-voting-720.webp', 1280, 1707, '', '开录前整齐排列的观众投票器。'),
         ('cf-devices-720.webp', 1279, 1706, '', '投票器按编号分捆摆放，配合分区签到表使用。'),
-        ('cf-stage-720.webp', 1702, 1276, 'wide', '观众按区域列队，准备入场。'),
+        ('cf-stage-720.webp', 1706, 1279, 'wide', '观众按区域列队，准备入场。'),
     ]
     photos = ''.join(f'''<figure class="{cls}"><img src="../assets/img/{img}" alt="{cap}" loading="lazy" width="{w}" height="{h}"><figcaption>{cap}</figcaption></figure>'''
                      for img, w, h, cls, cap in trace)
@@ -527,6 +527,21 @@ def w_chengfeng():
                      [('我的角色', '导演组实习生'), ('时间', '2026.03 – 06'), ('地点', '芒果 TV 节目组'), ('规模', '15 场直播公演，服务观众超 1 万人次')],
                      showcase, s, summary, ('universe.html', '指尖宇宙'), ('honor.html', '王者荣耀共创之夜 · 节目统筹'))
 
+VIDEOS = [
+    ('BV1cxnS6wEk3', '姚晓棠张弛现场干农活，《菜可以拿走 把祝福留下》'),
+    ('BV1qhnS6oEDC', '黄子弘凡携手长生花海，上演《王者100周年超前点播》'),
+]
+
+
+def video_grid():
+    return ''.join(
+        f'''<figure>
+  <iframe src="https://player.bilibili.com/player.html?bvid={bv}&page=1&autoplay=0&danmaku=0&high_quality=1" scrolling="no" allowfullscreen loading="lazy" title="{title}（B站）"></iframe>
+  <figcaption>{title} · B站「王者荣耀」官方账号</figcaption>
+</figure>'''
+        for bv, title in VIDEOS)
+
+
 def w_honor():
     b = '../'
     stage_flow = [
@@ -547,7 +562,9 @@ def w_honor():
         <figure><img src="../assets/img/hn-badges-720.webp" alt="演职员证与彩排证" loading="lazy" width="1280" height="1707"><figcaption>演职员证与彩排证（内场 B 区，有效期 2026.10.23 – 24）。</figcaption></figure>
         <figure class="wide"><img src="../assets/img/hn-team-720.webp" alt="工作人员合影" loading="lazy" width="1706" height="1279"><figcaption>2026.10.25，深圳体育馆，工作人员合影。</figcaption></figure>
       </div>
-      {todo('两个舞台节目《这是我爱的王者荣耀》《菜可以拿走，把祝福留下》的演出视频（待嵌入）。')}
+      <h3 class="sub">舞台节目视频</h3>
+      <div class="video-grid">
+{video_grid()}      </div>
 '''
     s = [
         ('用户洞察', paras('两个舞台节目的演员都来自公开招募，需要经过报名初审与试镜评估两轮筛选。进入彩排后，演员的时间、舞台的调度和正式演出的节点要同时对接，任何一环脱节都会影响节目呈现。')),

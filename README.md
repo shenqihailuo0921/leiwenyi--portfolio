@@ -46,25 +46,18 @@ git push -u origin main
 
 `.nojekyll` 已经放在根目录，以下划线开头的 `_src` 目录不会被 Jekyll 忽略。
 
-## 还需要补充的材料
-
-页面上仍标有红色「待补充」的位置只剩一处：
-
-| 位置 | 需要的材料 |
-|---|---|
-| `works/honor.html` | 《这是我爱的王者荣耀》《菜可以拿走，把祝福留下》两个舞台节目的演出视频（B站 BV 号，或可上传的 MP4） |
-
-补完后删除对应的 `.todo` 块。已有的材料都在这里：
+## 素材说明
 
 - 乘风：片尾字幕、一公上半场直播台本、投票器与分区签到表、观众列队照片。
-- 共创之夜：演职员证与彩排证、工作人员合影。
-- 策展：三篇微信公众号推文链接（`_src/build.py` 里的 `ARTICLES`）。
+- 共创之夜：演职员证与彩排证、工作人员合影，以及两个舞台节目的视频（B站「王者荣耀」官方账号，嵌入代码在 `_src/build.py` 的 `VIDEOS`）。
+- 策展：三篇微信公众号推文链接（`ARTICLES`）。
 - 关于我：微信二维码 `assets/img/wechat-qr.webp`。
 
-嵌入 B站视频的方法：在作品页的 `.showcase` 里放入
+嵌入 B站视频的写法：
 
 ```html
-<iframe src="//player.bilibili.com/player.html?bvid=BVxxxxxxxx&page=1&autoplay=0" allowfullscreen title="..."></iframe>
+<iframe src="https://player.bilibili.com/player.html?bvid=BVxxxxxxxx&page=1&autoplay=0&danmaku=0&high_quality=1"
+        scrolling="no" allowfullscreen loading="lazy" title="视频标题"></iframe>
 ```
 
 ## 修改内容

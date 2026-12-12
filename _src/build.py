@@ -547,7 +547,7 @@ def w_honor():
         <figure><img src="../assets/img/hn-badges-720.webp" alt="演职员证与彩排证" loading="lazy" width="1280" height="1707"><figcaption>演职员证与彩排证（内场 B 区，有效期 2026.10.23 – 24）。</figcaption></figure>
         <figure class="wide"><img src="../assets/img/hn-team-720.webp" alt="工作人员合影" loading="lazy" width="1706" height="1279"><figcaption>2026.10.25，深圳体育馆，工作人员合影。</figcaption></figure>
       </div>
-      {todo('两个舞台节目的演出视频：上传到 B站后，把 BV 号发给我即可嵌入在线播放。')}
+      {todo('两个舞台节目《这是我爱的王者荣耀》《菜可以拿走，把祝福留下》的演出视频（待嵌入）。')}
 '''
     s = [
         ('用户洞察', paras('两个舞台节目的演员都来自公开招募，需要经过报名初审与试镜评估两轮筛选。进入彩排后，演员的时间、舞台的调度和正式演出的节点要同时对接，任何一环脱节都会影响节目呈现。')),

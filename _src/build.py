@@ -207,7 +207,7 @@ def contact(b):
   <div class="container">
     <div class="contact-band reveal">
       <h2><span class="en">let&apos;s make it happen.</span>下一个现场，一起把它做出来。</h2>
-      <p>邮件是最快的方式。写明项目类型、时间与你的角色，我会带着具体问题回复。<br>可合作方向：综艺与晚会现场执行 · 活动策划与流程设计 · 展览协助 · 书法与简牍相关工作坊</p>
+      <p>邮件是最快的方式。写明项目类型、时间与你的角色，我会带着具体问题回复。<br>可合作方向：综艺与晚会现场执行 · 活动策划与流程设计 · 展览协助与导览内容</p>
       <div class="cta-row">
         <div class="cta-col">
           <button class="btn btn-primary" type="button" data-copy="{EMAIL}" data-copy-status="copyStatus">复制邮箱地址</button>
@@ -499,9 +499,9 @@ def w_chengfeng():
     trace = [
         ('cf-credits-720.webp', 1706, 1279, 'wide', '片尾字幕：「导演组实习生 雷文仪」。'),
         ('cf-script-720.webp', 1280, 1707, '', '《乘风 2026》一公上半场 · 直播台本（2026.04.10 最终直播版本，观众组用）。'),
-        ('cf-voting-720.webp', 1280, 1707, '', '开录前整齐排列的观众投票器。'),
+        ('cf-voting-720.webp', 1280, 1707, '', '公演前测试投票器。'),
         ('cf-devices-720.webp', 1279, 1706, '', '投票器按编号分捆摆放，配合分区签到表使用。'),
-        ('cf-stage-720.webp', 1706, 1279, 'wide', '观众按区域列队，准备入场。'),
+        ('cf-stage-720.webp', 1706, 1279, 'wide', '公演彩排时，工作人员为艺人代位。'),
     ]
     photos = ''.join(f'''<figure class="{cls}"><img src="../assets/img/{img}" alt="{cap}" loading="lazy" width="{w}" height="{h}"><figcaption>{cap}</figcaption></figure>'''
                      for img, w, h, cls, cap in trace)

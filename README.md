@@ -2,7 +2,7 @@
 
 个人作品集网站。课程：Interactive Arts and Technology。
 
-线上地址：部署后填写，例如 `https://<用户名>.github.io/<仓库名>/`
+线上地址：https://shenqihailuo0921.github.io/leiwenyi--portfolio/
 
 ## 目录
 
@@ -29,20 +29,17 @@
 
 ## 部署到 GitHub Pages
 
-1. 在 GitHub 新建一个仓库（公开），例如 `leiwenyi-portfolio`。
-2. 在本目录执行：
+仓库：`https://github.com/shenqihailuo0921/leiwenyi--portfolio`（分支 `main`）
+
+每次更新内容后：
 
 ```bash
-git init
 git add .
-git commit -m "Initial commit: my universe portfolio"
-git branch -M main
-git remote add origin git@github.com:<用户名>/leiwenyi-portfolio.git
-git push -u origin main
+git commit -m "说明改了什么"
+git push
 ```
 
-3. 打开仓库的 Settings → Pages，Source 选「Deploy from a branch」，Branch 选 `main` / `(root)`，保存。
-4. 约 1–3 分钟后，站点在 `https://<用户名>.github.io/leiwenyi-portfolio/` 上线。之后每次 `git push` 会自动更新。
+首次开启 Pages：打开仓库的 Settings → Pages，Source 选「Deploy from a branch」，Branch 选 `main` / `(root)`，保存。之后每次 `git push` 会自动更新，约 1–3 分钟生效。
 
 `.nojekyll` 已经放在根目录，以下划线开头的 `_src` 目录不会被 Jekyll 忽略。
 

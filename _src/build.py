@@ -50,6 +50,7 @@ def header(b, cur):
   <div class="container">
     <a class="wordmark" href="{b}index.html">my universe<small>LEI Wenyi</small></a>
     <nav class="site-nav" aria-label="主导航">
+      {item(b + 'index.html', 'home', '首页').replace('<a ', '<a class="nav-home" ')}
       {item(b + 'works/index.html', 'works', '作品')}
       {item(b + 'about.html', 'about', '关于我')}
       {item(b + 'index.html#contact' if cur != 'about' else '#contact', 'contact', '联系')}
@@ -230,7 +231,12 @@ def contact(b):
 
 
 def page(b, title, desc, cur, main):
-    return head(b, title, desc) + '<body>\n' + header(b, cur) + '<main id="main">\n' + main + '\n</main>\n' + footer(b)
+    if cur == 'home':
+        fab = f'<a class="fab" href="#main" aria-label="回到顶部">{spark(14)}<span>回到顶部</span></a>'
+    else:
+        fab = f'<a class="fab" href="{b}index.html" aria-label="回到首页">{spark(14)}<span>回到首页</span></a>'
+    return (head(b, title, desc) + '<body>\n' + header(b, cur) + '<main id="main">\n' + main
+            + '\n</main>\n' + fab + '\n' + footer(b))
 
 
 # ---------------------------------------------------------------- index
@@ -499,15 +505,19 @@ def w_chengfeng():
     ]
     photos = ''.join(f'''<figure class="{cls}"><img src="../assets/img/{img}" alt="{cap}" loading="lazy" width="{w}" height="{h}"><figcaption>{cap}</figcaption></figure>'''
                      for img, w, h, cls, cap in trace)
-    showcase = f'''      <figure class="lead">
-        <img src="../assets/img/chengfeng.webp" alt="《乘风2026》录制现场" width="1284" height="1924">
-        <figcaption>《乘风2026》录制现场，2026。</figcaption>
-      </figure>
-      <p class="sec-note" style="margin:var(--s-8) 0 var(--s-4)">可交互成品：录制日的观众流转，共五步，可用左右方向键切换。</p>
-      <div class="flow" data-flow>
-        <div class="flow-tabs" role="tablist" aria-label="观众流转步骤">
-{tabs}        </div>
-{panels}        <p class="flow-status" aria-live="polite"></p>
+    showcase = f'''      <div class="showcase-split">
+        <figure class="lead">
+          <img src="../assets/img/chengfeng.webp" alt="《乘风2026》录制现场" width="1284" height="1924">
+          <figcaption>《乘风2026》录制现场，2026。</figcaption>
+        </figure>
+        <div class="showcase-flow">
+          <p class="sec-note" style="margin:0 0 var(--s-4)">可交互成品：录制日的观众流转，共五步，可用左右方向键切换。</p>
+          <div class="flow" data-flow>
+            <div class="flow-tabs" role="tablist" aria-label="观众流转步骤">
+{tabs}            </div>
+{panels}            <p class="flow-status" aria-live="polite"></p>
+          </div>
+        </div>
       </div>
       <h3 class="sub">工作留痕</h3>
       <div class="photo-grid">
@@ -516,7 +526,7 @@ def w_chengfeng():
     s = [
         ('用户洞察', paras('观众从各地赶来，多数是第一次进录制现场。报名阶段累计覆盖超 1 万人次，到场观众对票据、寄存、候场和投票规则都不熟悉，任何一步不清楚，都会在候场区形成拥堵。',
                            '以 4 月 10 日一公上半场为例：直播时长 150–180 分钟，观众要在开录前完成入场，并在录制中用投票器参与投票。所以流程的目标不是「快」，而是让观众在任何位置都知道下一步去哪里。')),
-        ('草图', paras('流程按「换票 → 寄存 → 候场 → 入场」单向推进，观众不走回头路。投票器按区域编号分捆，与分区签到表一一对应，入场时按区域分批发放。') + '<figure class="figure"><img src="../assets/img/cf-devices-720.webp" alt="投票器与分区签到表" loading="lazy" width="1279" height="1706" style="border-radius:var(--r-s);aspect-ratio:4/3;object-fit:cover"></figure>'),
+        ('草图', paras('流程按「换票 → 寄存 → 候场 → 入场」单向推进，观众不走回头路。投票器按区域编号分捆，与分区签到表一一对应，入场时按区域分批发放。') + '<figure class="figure"><img src="../assets/img/cf-devices-720.webp" alt="投票器与分区签到表" loading="lazy" width="1279" height="1706"></figure>'),
         ('执行流程', steps([f'{t}：{a}' for t, a, _, _ in FLOW])),
         ('关键参数与记录', steps(['15 场直播公演录制', '累计服务观众超 1 万人次', '各环节零差错完成', '一公上半场直播台本：2026.04.10，直播时长 150–180 分钟', '片尾字幕署名：导演组实习生'])),
     ]
@@ -550,25 +560,29 @@ def w_honor():
         ('彩排', '对接演员时间，推进彩排全流程，向舞台调度反馈进度。'),
         ('正式演出', '现场对接演员，保障两个舞台节目按流程呈现。'),
     ]
-    showcase = f'''      <figure class="lead">
-        <img src="../assets/img/honor.webp" alt="2026 王者荣耀共创之夜现场，手持演职证" width="958" height="1278">
-        <figcaption>2026 王者荣耀共创之夜现场（十一周年庆典）。</figcaption>
-      </figure>
-      <p class="sec-note" style="margin:var(--s-8) 0 var(--s-4)">统筹流程：从报名初审到正式演出。</p>
-      <ol class="flow-list">
-{"".join(f"<li><b>{t}</b>{d}</li>" for t, d in stage_flow)}      </ol>
+    showcase = f'''      <div class="showcase-split">
+        <figure class="lead">
+          <img src="../assets/img/honor.webp" alt="2026 王者荣耀共创之夜现场，手持演职证" width="958" height="1278">
+          <figcaption>2026 王者荣耀共创之夜现场（十一周年庆典）。</figcaption>
+        </figure>
+        <div class="showcase-flow">
+          <p class="sec-note" style="margin:0 0 var(--s-4)">统筹流程：从报名初审到正式演出。</p>
+          <ol class="flow-list">
+{"".join(f"<li><b>{t}</b>{d}</li>" for t, d in stage_flow)}          </ol>
+        </div>
+      </div>
+      <h3 class="sub">舞台节目视频</h3>
+      <div class="video-grid">
+{video_grid()}      </div>
       <h3 class="sub">工作留痕</h3>
       <div class="photo-grid">
         <figure><img src="../assets/img/hn-badges-720.webp" alt="演职员证与彩排证" loading="lazy" width="1280" height="1707"><figcaption>演职员证与彩排证（内场 B 区，有效期 2026.10.23 – 24）。</figcaption></figure>
         <figure class="wide"><img src="../assets/img/hn-team-720.webp" alt="工作人员合影" loading="lazy" width="1706" height="1279"><figcaption>2026.10.25，深圳体育馆，工作人员合影。</figcaption></figure>
       </div>
-      <h3 class="sub">舞台节目视频</h3>
-      <div class="video-grid">
-{video_grid()}      </div>
 '''
     s = [
         ('用户洞察', paras('两个舞台节目的演员都来自公开招募，需要经过报名初审与试镜评估两轮筛选。进入彩排后，演员的时间、舞台的调度和正式演出的节点要同时对接，任何一环脱节都会影响节目呈现。')),
-        ('草图', paras('流程分四段，每段有明确的产出物：名单、试镜记录、彩排表、演出流程单。彩排与正式演出分两天进行，演职人员按内场区域分区通行。') + '<figure class="figure"><img src="../assets/img/hn-badges-720.webp" alt="演职员证与彩排证" loading="lazy" width="1280" height="1707" style="border-radius:var(--r-s);aspect-ratio:4/3;object-fit:cover"></figure>'),
+        ('草图', paras('流程分四段，每段有明确的产出物：名单、试镜记录、彩排表、演出流程单。彩排与正式演出分两天进行，演职人员按内场区域分区通行。') + '<figure class="figure"><img src="../assets/img/hn-badges-720.webp" alt="演职员证与彩排证" loading="lazy" width="1280" height="1707"></figure>'),
         ('执行流程', steps([f'{t}：{d}' for t, d in stage_flow])),
         ('关键参数与记录', steps(['两个舞台节目：《这是我爱的王者荣耀》《菜可以拿走，把祝福留下》', '两个舞台相关内容在抖音、微博、B站累计获点赞超 100 万次、转发超 180 万次'])),
     ]

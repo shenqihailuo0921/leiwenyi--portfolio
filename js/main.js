@@ -67,6 +67,48 @@
     render(0);
   });
 
+  // 照片查看器：点击任意照片放大，方向键切换，Esc 关闭
+  var zoomables = Array.prototype.slice.call(document.querySelectorAll('.photo-grid img, .showcase .lead img, .step .figure img'));
+  if (zoomables.length) {
+    var lb = document.createElement('dialog');
+    lb.className = 'lightbox';
+    lb.setAttribute('aria-label', '照片查看');
+    lb.innerHTML = '<button class="dialog-close" type="button" aria-label="关闭">×</button>' +
+      '<button class="lightbox-nav lb-prev" type="button" aria-label="上一张">‹</button>' +
+      '<button class="lightbox-nav lb-next" type="button" aria-label="下一张">›</button>' +
+      '<img alt=""><figcaption></figcaption>';
+    document.body.appendChild(lb);
+    var lbImg = lb.querySelector('img');
+    var lbCap = lb.querySelector('figcaption');
+    var current = 0;
+
+    function fullSrc(img) { return img.getAttribute('data-full') || img.currentSrc.replace('-720.webp', '.webp'); }
+    function show(i) {
+      current = (i + zoomables.length) % zoomables.length;
+      var img = zoomables[current];
+      lbImg.src = fullSrc(img);
+      lbImg.alt = img.alt;
+      lbCap.textContent = img.closest('figure') ? img.closest('figure').querySelector('figcaption').textContent : img.alt;
+    }
+    zoomables.forEach(function (img, i) {
+      img.classList.add('zoomable');
+      img.setAttribute('tabindex', '0');
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-haspopup', 'dialog');
+      img.setAttribute('aria-label', '放大查看：' + (img.alt || '照片'));
+      img.addEventListener('click', function () { show(i); lb.showModal(); });
+      img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(i); lb.showModal(); } });
+    });
+    lb.querySelector('.dialog-close').addEventListener('click', function () { lb.close(); });
+    lb.querySelector('.lb-prev').addEventListener('click', function () { show(current - 1); });
+    lb.querySelector('.lb-next').addEventListener('click', function () { show(current + 1); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) { lb.close(); } });
+    lb.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(current - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(current + 1); }
+    });
+  }
+
   document.querySelectorAll('[data-year]').forEach(function (el) {
     el.textContent = String(new Date().getFullYear());
   });

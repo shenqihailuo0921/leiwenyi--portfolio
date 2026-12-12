@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>指尖宇宙 · 交互式个人星图 · 雷文仪 my universe</title>
+<meta name="description" content="个人作品集的开场交互。手掌插画上叠着六条星轨，四颗星对应四件作品，掌心的星是「关于我」。点一颗星，卡片在掌心上方展开。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="指尖宇宙 · 交互式个人星图 · 雷文仪 my universe">
+<meta property="og:description" content="个人作品集的开场交互。手掌插画上叠着六条星轨，四颗星对应四件作品，掌心的星是「关于我」。点一颗星，卡片在掌心上方展开。">
+<meta property="og:image" content="../assets/img/palm.webp">
+<meta name="theme-color" content="#F7E6D2">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/fonts/cormorant.css"><link rel="stylesheet" href="../assets/fonts/noto-sans-sc-300.css"><link rel="stylesheet" href="../assets/fonts/noto-sans-sc-400.css"><link rel="stylesheet" href="../assets/fonts/noto-sans-sc-500.css">
+<link rel="stylesheet" href="../css/style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="container">
+    <a class="wordmark" href="../index.html">my universe<small>LEI Wenyi</small></a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../works/index.html" aria-current="page">作品</a>
+      <a href="../about.html">关于我</a>
+      <a href="../index.html#contact">联系</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article>
+<header class="work-hero">
+  <div class="container">
+    <p class="crumb"><a href="../works/index.html">作品</a> / 01</p>
+    <h1><span class="en">my universe</span>指尖宇宙 · 交互式个人星图</h1>
+    <p class="lede">个人作品集的开场交互。手掌插画上叠着六条星轨，四颗星对应四件作品，掌心的星是「关于我」。点一颗星，卡片在掌心上方展开。</p>
+    <dl class="work-facts">
+<div><dt>我的角色</dt><dd>交互设计、前端实现</dd></div><div><dt>时间</dt><dd>2026.12</dd></div><div><dt>类型</dt><dd>网页交互（SVG + CSS + 原生 JavaScript）</dd></div><div><dt>状态</dt><dd>已上线，即本站首页</dd></div>    </dl>
+  </div>
+</header>
+
+<section class="work-section" id="piece">
+  <div class="container">
+    <h2><span class="no">01</span><span class="en">the piece</span>作品成品</h2>
+    <p class="sec-note">作品须在线可浏览或播放。</p>
+    <div class="showcase reveal">
+      <p class="sec-note" style="margin:0 0 var(--s-4)">可交互成品：点击或用键盘选中星点，卡片会在掌心上方展开。</p>
+      <div class="stage-wrap">
+  <div class="stage stage--compact" data-universe>
+    <img class="stage-palm" src="../assets/img/palm.webp" width="800" height="1080" alt="手掌插画，掌心叠着星轨" decoding="async">
+    <svg class="stage-orbits" viewBox="0 0 1000 1100" aria-hidden="true"></svg>
+    <div class="star-list">
+      <button class="star is-center" type="button" data-id="about" data-side="top" aria-haspopup="dialog" aria-label="关于我"><svg class="spark" viewBox="-14 -14 28 28" width="34" height="34" aria-hidden="true"><path d="M0,-13C1.2,-4.5 4.5,-1.2 13,0C4.5,1.2 1.2,4.5 0,13C-1.2,4.5 -4.5,1.2 -13,0C-4.5,-1.2 -1.2,-4.5 0,-13Z"/></svg><span class="star-label"><small></small>关于我</span></button>
+      <button class="star" type="button" data-id="chengfeng" data-ring="390" data-angle="-120" data-side="left" aria-haspopup="dialog" aria-label="乘风2026"><svg class="spark" viewBox="-14 -14 28 28" width="26" height="26" aria-hidden="true"><path d="M0,-13C1.2,-4.5 4.5,-1.2 13,0C4.5,1.2 1.2,4.5 0,13C-1.2,4.5 -4.5,1.2 -13,0C-4.5,-1.2 -1.2,-4.5 0,-13Z"/></svg><span class="star-label"><small>02</small>乘风2026</span></button>
+      <button class="star" type="button" data-id="honor" data-ring="320" data-angle="-62" data-side="top" aria-haspopup="dialog" aria-label="共创之夜"><svg class="spark" viewBox="-14 -14 28 28" width="26" height="26" aria-hidden="true"><path d="M0,-13C1.2,-4.5 4.5,-1.2 13,0C4.5,1.2 1.2,4.5 0,13C-1.2,4.5 -4.5,1.2 -13,0C-4.5,-1.2 -1.2,-4.5 0,-13Z"/></svg><span class="star-label"><small>03</small>共创之夜</span></button>
+      <button class="star" type="button" data-id="curating" data-ring="390" data-angle="38" data-side="left" aria-haspopup="dialog" aria-label="策展协助"><svg class="spark" viewBox="-14 -14 28 28" width="26" height="26" aria-hidden="true"><path d="M0,-13C1.2,-4.5 4.5,-1.2 13,0C4.5,1.2 1.2,4.5 0,13C-1.2,4.5 -4.5,1.2 -13,0C-4.5,-1.2 -1.2,-4.5 0,-13Z"/></svg><span class="star-label"><small>04</small>策展协助</span></button>
+      <button class="star" type="button" data-id="universe" data-ring="320" data-angle="150" data-side="left" aria-haspopup="dialog" aria-label="指尖宇宙"><svg class="spark" viewBox="-14 -14 28 28" width="26" height="26" aria-hidden="true"><path d="M0,-13C1.2,-4.5 4.5,-1.2 13,0C4.5,1.2 1.2,4.5 0,13C-1.2,4.5 -4.5,1.2 -13,0C-4.5,-1.2 -1.2,-4.5 0,-13Z"/></svg><span class="star-label"><small>01</small>指尖宇宙</span></button>
+    </div>
+    <ul class="stage-fallback" aria-label="星点对应的内容">
+      <li><a href="../about.html">雷文仪</a></li><li><a href="../works/chengfeng.html">《乘风2026》录制日观众流转</a></li><li><a href="../works/honor.html">王者荣耀共创之夜 · 节目统筹</a></li><li><a href="../works/curating.html">从策展概念到开幕</a></li><li><a href="../works/universe.html">指尖宇宙 · 交互式个人星图</a></li>
+    </ul>
+  </div>
+</div>
+<dialog class="star-dialog" id="starDialog" aria-labelledby="starTitle">
+  <button class="dialog-close" type="button" aria-label="关闭">×</button>
+  <div class="star-dialog-inner">
+    <span class="tag"></span>
+    <h3 id="starTitle"></h3>
+    <p class="meta"></p>
+    <img alt="" width="720" height="450">
+    <p class="text"></p>
+    <a class="link-arrow"></a>
+  </div>
+</dialog>
+<script type="application/json" id="starData">{"about": {"tag": "关于我", "en": "about me", "zh": "雷文仪", "meta": "综艺演艺执行 × 活动策划 × 艺术策展", "text": "岭南大学艺术科技与商业硕士在读，书法学本科。参与综艺节目录制、晚会节目统筹与展览策展协助，习惯把流程和人的体验先想清楚。", "img": "../assets/img/life-720.webp", "alt": "雷文仪生活照", "href": "../about.html", "link": "认识我 →"}, "chengfeng": {"tag": "作品 02", "en": "Ride the Wind 2026", "zh": "《乘风2026》录制日观众流转", "meta": "导演组实习生 · 2026.03 – 06", "text": "参与 15 场直播公演录制执行，负责观众招募、现场入场与流转、艺人统筹与报销统筹，累计服务观众超 1 万人次，各环节零差错。", "img": "../assets/img/chengfeng-720.webp", "alt": "《乘风2026》录制现场", "href": "../works/chengfeng.html", "link": "查看完整作品 →"}, "honor": {"tag": "作品 03", "en": "Co-Creation Night 2026", "zh": "王者荣耀共创之夜 · 节目统筹", "meta": "演艺执行 · 2026.08 – 10", "text": "负责两个舞台节目的演员招募、筛选与现场对接，完成从报名初审、试镜评估到彩排与正式演出的全流程统筹。", "img": "../assets/img/honor-720.webp", "alt": "2026 王者荣耀共创之夜现场", "href": "../works/honor.html", "link": "查看完整作品 →"}, "curating": {"tag": "作品 04", "en": "from concept to opening", "zh": "从策展概念到开幕", "meta": "艺术助理 · 深圳两家艺术空间 · 2024.07", "text": "协助主题展览的策展、布展与灯光调整，协调作品点位，负责开幕与日常活动的摄影记录和藏品编目。", "img": "../assets/img/art-camera-720.webp", "alt": "展厅内持相机的雷文仪", "href": "../works/curating.html", "link": "查看完整作品 →"}, "universe": {"tag": "作品 01", "en": "my universe", "zh": "指尖宇宙 · 交互式个人星图", "meta": "交互设计与实现 · 2026.12", "text": "你正在体验的这件作品：掌纹被看作星轨，每段经历是一颗可以点亮的星。", "img": "../assets/img/palm.webp", "alt": "掌心插画与星轨", "href": "../works/universe.html", "link": "查看设计过程 →"}}</script>
+<script src="../js/universe.js"></script>
+
+      <figcaption style="margin-top:var(--s-4)">指尖宇宙 · 2026 · 网页交互</figcaption>
+      <div class="todo"><b>待补充</b><span>15–20 秒录屏（MP4，放在 assets/video/universe.mp4），展示点击星点与卡片展开的过程。</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="work-section" id="process">
+  <div class="container">
+    <h2><span class="no">02</span><span class="en">process</span>设计过程</h2>
+    <p class="sec-note">用户洞察 → 草图 → 交互逻辑 / 执行流程 → 关键参数或调试记录。</p>
+    <div class="process">
+<article class="step reveal"><h3>用户洞察</h3><p>作品集首页的访客通常在十秒内决定是否继续往下看。课程评审需要快速找到作品，潜在合作方想先知道「你是谁、做过什么」。传统导航把这两件事分开：先读简介，再进作品列表。</p><p>我希望入口本身就是一件作品：访客的第一次点击已经是在看内容，而不是在找菜单。</p></article>
+<article class="step reveal"><h3>草图</h3><p>草图确定了三件事：手掌居中偏右，星轨沿指根方向倾斜，卡片固定在左上方展开、不遮挡掌心。</p><figure class="figure"><svg class="sketch" viewBox="0 0 800 420" role="img" aria-labelledby="skT skD">
+<title id="skT">指尖宇宙草图</title><desc id="skD">画布中偏右是手掌轮廓与同心椭圆，左侧是标题与卡片区域</desc>
+<g fill="none" stroke="#7C5A18" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 4">
+<rect x="300" y="20" width="470" height="380" rx="8"/>
+<path d="M430 300c-10-40 5-90 10-120 3-16 12-20 15-3l6 50 8-120c2-20 14-22 16-3l6 116 14-136c3-20 15-19 16 0l2 138 16-110c3-18 14-17 15 2l4 118c1 30-8 70-22 96"/>
+<ellipse cx="520" cy="235" rx="60" ry="30" transform="rotate(-24 520 235)"/>
+<ellipse cx="520" cy="235" rx="120" ry="60" transform="rotate(-24 520 235)"/>
+<ellipse cx="520" cy="235" rx="185" ry="92" transform="rotate(-24 520 235)"/>
+<rect x="40" y="60" width="220" height="190" rx="8"/>
+<line x1="260" y1="150" x2="470" y2="220"/>
+</g>
+<g fill="#A9822F">
+<circle cx="520" cy="235" r="6"/><circle cx="404" cy="318" r="6"/><circle cx="620" cy="196" r="6"/><circle cx="392" cy="212" r="6"/><circle cx="690" cy="300" r="6"/>
+</g>
+<g font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="20" fill="#7C5A18">
+<text x="60" y="100">my universe</text><text x="560" y="150">stars</text><text x="330" y="370">orbit −24°</text>
+</g>
+</svg></figure></article>
+<article class="step reveal"><h3>交互逻辑</h3><ul><li>默认：星点缓慢闪烁，标签常驻，不用悬停也能知道每颗星是什么。</li><li>悬停或键盘聚焦：星点放大到 1.3 倍并旋转 20°。</li><li>点击或回车：打开卡片，焦点移入卡片；链接指向完整的作品页。</li><li>关闭：右上角 ×、Esc 键或点击卡片外的遮罩，焦点回到刚才的星点。</li><li>没有 JavaScript：显示一组文字链接列表，内容不丢失。</li></ul></article>
+<article class="step reveal"><h3>关键参数</h3><ul><li>画布 1000 × 1100，星轨中心 (533, 673)，倾角 −24°。</li><li>六条星轨半径 110 – 460，纵轴为横轴的 0.5 倍。</li><li>星点位置由「半径 + 角度」计算，新增经历只需加一组参数。</li><li>卡片宽 420px；桌面固定在左侧，移动端居中弹出。</li><li>动效 280ms，缓动 cubic-bezier(.2,.7,.2,1)，只动 transform 与 opacity；系统开启「减少动效」时关闭闪烁与位移动画。</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="work-section" id="summary">
+  <div class="container">
+    <h2><span class="no">03</span><span class="en">summary</span>200 字总结</h2>
+    <div class="summary reveal">
+<p>《指尖宇宙》是我为个人作品集设计的交互式开场。手掌插画的掌心被处理成一片星域：六条椭圆星轨以掌心为中心倾斜排布，四颗星对应四件作品，掌心的星是「关于我」。访客点击星点时，卡片在掌心上方展开，先给语境，再引导进入完整作品。</p><p>技术上只用了 SVG、CSS 与少量原生 JavaScript，星点位置由中心点、倾角和半径三个参数计算，之后增删经历不用重新排版。整站按移动优先布局，从 320px 手机到桌面共用一套结构。</p>    </div>
+  </div>
+</section>
+
+<nav class="work-nav container" aria-label="作品导航">
+<a class="prev" href="curating.html"><small>← 上一件</small>从策展概念到开幕</a><a class="next" href="chengfeng.html"><small>下一件 →</small>《乘风2026》录制日观众流转</a></nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <span>© <span data-year>2026</span> 雷文仪 LEI Wenyi</span>
+    <span>指尖宇宙 · my universe</span>
+    <a href="mailto:a13717139722@163.com">a13717139722@163.com</a>
+  </div>
+</footer>
+<script src="../js/main.js"></script>
+</body>
+</html>

@@ -11,7 +11,7 @@
 ├── index.html              首页：指尖宇宙开场、精选作品、关键数据、关于摘要、联系
 ├── works/
 │   ├── index.html          作品列表
-│   ├── universe.html       01 指尖宇宙（交互式个人星图）
+│   ├── universe.html       01 指尖宇宙（开场从整只手推近到指腹，指纹纹路延伸成星轨）
 │   ├── chengfeng.html      02 《乘风2026》录制日观众流转
 │   ├── honor.html          03 王者荣耀共创之夜 · 节目统筹
 │   └── curating.html       04 从策展概念到开幕
@@ -46,17 +46,20 @@ git push -u origin main
 
 `.nojekyll` 已经放在根目录，以下划线开头的 `_src` 目录不会被 Jekyll 忽略。
 
-## 提交前还要补充的材料
+## 还需要补充的材料
 
-站点里所有需要补充的位置都用红色「待补充」标出，补完后删除对应的 `.todo` 块。
+页面上仍标有红色「待补充」的位置只剩一处：
 
 | 位置 | 需要的材料 |
 |---|---|
-| `works/universe.html` | 15–20 秒录屏，放到 `assets/video/universe.mp4` |
-| `works/chengfeng.html` | 演示视频或 B站链接；现场动线照片或手绘流程图；候场区、指示牌照片；排班表或物料清单（脱敏） |
-| `works/honor.html` | 两个舞台节目的演出视频（B站 BV 号）；试镜评分表、彩排流程表或排练照片（脱敏） |
-| `works/curating.html` | 展览现场照片（作品、点位、灯光），需确认可以公开展示；展位平面图或灯光对比照片；展览推文链接 |
-| `about.html` | 微信二维码 `assets/img/wechat-qr.png`；脱敏后的中英文简历 PDF（去掉住址和手机号） |
+| `works/honor.html` | 《这是我爱的王者荣耀》《菜可以拿走，把祝福留下》两个舞台节目的演出视频（B站 BV 号，或可上传的 MP4） |
+
+补完后删除对应的 `.todo` 块。已有的材料都在这里：
+
+- 乘风：片尾字幕、一公上半场直播台本、投票器与分区签到表、观众列队照片。
+- 共创之夜：演职员证与彩排证、工作人员合影。
+- 策展：三篇微信公众号推文链接（`_src/build.py` 里的 `ARTICLES`）。
+- 关于我：微信二维码 `assets/img/wechat-qr.webp`。
 
 嵌入 B站视频的方法：在作品页的 `.showcase` 里放入
 
@@ -66,9 +69,11 @@ git push -u origin main
 
 ## 修改内容
 
+- 首页开场动画：`css/style.css` 里的 `palmZoom` / `artIn` / `starIn`，时长与延迟可调。
+
 - 文案与页面结构都在 `_src/build.py`，改完运行 `python3 _src/build.py` 重新生成 HTML。
 - 颜色、字体、间距在 `css/style.css` 顶部的 `:root` 里。
-- 星点位置由 `_src/build.py` 里的 `STARS`（半径、角度、标签方向）控制，星轨参数在 `js/universe.js` 顶部。
+- 指腹与指纹纹路是 `_src/build.py` 里 `finger_svg()` 生成的静态 SVG；星点位置由 `STARS`（纹路半径、角度、标签方向）控制，参数在 `js/universe.js` 顶部。
 
 ## 重新生成截图存档
 

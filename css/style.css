@@ -127,12 +127,28 @@ figcaption { font-size: var(--fs-caption); color: var(--text-3); margin-top: var
 
 /* ---------- 指尖宇宙舞台 ---------- */
 .stage-wrap { position: relative; }
-.stage { position: relative; width: 100%; max-width: 640px; margin-inline: auto; aspect-ratio: 1000 / 1100; }
+.stage { position: relative; width: 100%; max-width: 640px; margin-inline: auto; aspect-ratio: 1000 / 1100; overflow: hidden; border-radius: var(--r-l); }
 .stage--compact { max-width: 460px; }
-.stage-orbits { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.stage-palm { position: absolute; left: 12%; top: 3.6%; width: 76%; height: auto;
+.stage-orbits { display: none; }
+/* 整只手：只在开场推近动画里出现，平时隐藏 */
+.stage-palm { position: absolute; left: 12%; top: 3.6%; width: 76%; height: auto; z-index: 1; pointer-events: none;
+  opacity: 0; transform: translate(25.3%, 4.3%) scale(3.2); transform-origin: 20.8% 44.4%;
+  visibility: hidden;
   -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 84%, transparent 100%); }
+/* 指腹与指纹星轨 */
+.stage-art { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; transform-origin: 47% 49%; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .stage.is-intro .stage-palm { visibility: visible; animation: palmZoom 1500ms var(--ease) both; }
+  .stage.is-intro .stage-art { animation: artIn 1500ms var(--ease) both; }
+  .stage.is-intro .star { opacity: 0; animation: starIn 520ms var(--ease) forwards; animation-delay: calc(1200ms + var(--i, 0) * 110ms); }
+  .stage.is-intro .stage-dust { opacity: 0; animation: dustIn 600ms var(--ease) forwards; animation-delay: 1000ms; }
+  .dust-star { transform-box: fill-box; transform-origin: center; animation: twinkle 3.2s ease-in-out infinite; }
+}
+@keyframes palmZoom { 0% { opacity: 1; transform: translate(0, 0) scale(1); } 55% { opacity: 1; } 100% { opacity: 0; transform: translate(25.3%, 4.3%) scale(3.2); } }
+@keyframes artIn { 0% { opacity: 0; transform: scale(.3); } 50% { opacity: 1; } 100% { opacity: 1; transform: scale(1); } }
+@keyframes starIn { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+@keyframes dustIn { from { opacity: 0; } to { opacity: 1; } }
 .star { position: absolute; display: grid; justify-items: center; gap: 2px; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; background: transparent; cursor: pointer; color: var(--gold-text); z-index: 3; }
 .star .spark { width: 26px; height: 26px; fill: var(--gold); stroke: var(--gold-deep); stroke-width: .6; filter: drop-shadow(0 0 6px rgba(201,162,74,.55)); transition: transform var(--dur) var(--ease); }
 .star:hover .spark, .star:focus-visible .spark { transform: scale(1.3) rotate(20deg); }
@@ -258,9 +274,20 @@ figcaption { font-size: var(--fs-caption); color: var(--text-3); margin-top: var
 .showcase { padding: var(--s-4); background: var(--card); border: 1px solid var(--line); border-radius: var(--r-l); }
 .showcase iframe, .showcase video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--r-m); background: #2B201B; }
 .photo-grid { display: grid; grid-template-columns: 1fr; gap: var(--s-4); }
-.photo-grid figure { overflow: hidden; border-radius: var(--r-m); background: var(--card-2); }
+.photo-grid figure { display: grid; overflow: hidden; border-radius: var(--r-m); background: var(--card); border: 1px solid var(--line); align-content: start; }
 .photo-grid img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 5; }
 .photo-grid figure.wide img { aspect-ratio: 4 / 3; }
+.photo-grid figcaption { padding: var(--s-3) var(--s-4); font-size: var(--fs-small); line-height: 1.6; }
+.showcase .lead img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 25%; border-radius: var(--r-m); }
+.showcase .lead figcaption { margin-top: var(--s-2); }
+.sub { font-size: 1.0625rem; font-weight: 500; margin: var(--s-8) 0 var(--s-4); }
+.link-list { display: grid; gap: var(--s-3); }
+.link-list a { display: grid; gap: 2px; padding: var(--s-4) var(--s-6); background: var(--card); border: 1px solid var(--line); border-radius: var(--r-m); color: var(--text); font-size: var(--fs-small); line-height: 1.6; transition: border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease); }
+.link-list a:hover { color: var(--text); border-color: var(--gold); transform: translateY(-2px); }
+.link-list b { font-weight: 500; }
+.link-list span { color: var(--text-3); font-size: var(--fs-caption); }
+.qr-card { justify-self: center; margin-top: var(--s-8); width: 200px; padding: var(--s-3); background: var(--card); border: 1px solid var(--line); border-radius: var(--r-m); text-align: center; }
+@media (min-width: 768px) { .qr-card { margin-top: 0; } }
 
 /* 待补充占位 */
 .todo { display: grid; gap: var(--s-1); padding: var(--s-6); border: 1px dashed var(--control); border-radius: var(--r-m); background: color-mix(in srgb, var(--card) 60%, transparent); font-size: var(--fs-small); color: var(--text-2); }

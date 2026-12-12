@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>指尖宇宙 · 交互式个人星图 · 雷文仪 my universe</title>
-<meta name="description" content="个人作品集的开场交互。手掌插画上叠着六条星轨，四颗星对应四件作品，掌心的星是「关于我」。点一颗星，卡片在掌心上方展开。">
+<meta name="description" content="个人作品集的开场交互。镜头从整只手推近到指腹，指纹的纹路延伸成星轨，四颗星对应四件作品，指腹中心的星是「关于我」。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="指尖宇宙 · 交互式个人星图 · 雷文仪 my universe">
-<meta property="og:description" content="个人作品集的开场交互。手掌插画上叠着六条星轨，四颗星对应四件作品，掌心的星是「关于我」。点一颗星，卡片在掌心上方展开。">
+<meta property="og:description" content="个人作品集的开场交互。镜头从整只手推近到指腹，指纹的纹路延伸成星轨，四颗星对应四件作品，指腹中心的星是「关于我」。">
 <meta property="og:image" content="../assets/img/palm.webp">
 <meta name="theme-color" content="#F7E6D2">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -33,7 +33,7 @@
   <div class="container">
     <p class="crumb"><a href="../works/index.html">作品</a> / 01</p>
     <h1><span class="en">my universe</span>指尖宇宙 · 交互式个人星图</h1>
-    <p class="lede">个人作品集的开场交互。手掌插画上叠着六条星轨，四颗星对应四件作品，掌心的星是「关于我」。点一颗星，卡片在掌心上方展开。</p>
+    <p class="lede">个人作品集的开场交互。镜头从整只手推近到指腹，指纹的纹路延伸成星轨，四颗星对应四件作品，指腹中心的星是「关于我」。</p>
     <dl class="work-facts">
 <div><dt>我的角色</dt><dd>交互设计、前端实现</dd></div><div><dt>时间</dt><dd>2026.12</dd></div><div><dt>类型</dt><dd>网页交互（SVG + CSS + 原生 JavaScript）</dd></div><div><dt>状态</dt><dd>已上线，即本站首页</dd></div>    </dl>
   </div>
@@ -44,17 +44,36 @@
     <h2><span class="no">01</span><span class="en">the piece</span>作品成品</h2>
     <p class="sec-note">作品须在线可浏览或播放。</p>
     <div class="showcase reveal">
-      <p class="sec-note" style="margin:0 0 var(--s-4)">可交互成品：点击或用键盘选中星点，卡片会在掌心上方展开。</p>
+      <p class="sec-note" style="margin:0 0 var(--s-4)">可交互成品：开场从整只手推近到指腹，指纹的纹路延伸成星轨。点击或用键盘选中星点，卡片会展开。</p>
       <div class="stage-wrap">
   <div class="stage stage--compact" data-universe>
-    <img class="stage-palm" src="../assets/img/palm.webp" width="800" height="1080" alt="手掌插画，掌心叠着星轨" decoding="async">
-    <svg class="stage-orbits" viewBox="0 0 1000 1100" aria-hidden="true"></svg>
+    <img class="stage-palm" src="../assets/img/palm.webp" width="800" height="1080" alt="手掌插画" decoding="async">
+<svg class="stage-art" viewBox="0 0 1000 1100" aria-hidden="true">
+<defs>
+<radialGradient id="fgGlow"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".92"/><stop offset=".7" stop-color="#FFFFFF" stop-opacity=".55"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+<radialGradient id="fgHaze"><stop offset="0" stop-color="#C4D6F1" stop-opacity=".96"/><stop offset=".6" stop-color="#C9D9F2" stop-opacity=".92"/><stop offset=".86" stop-color="#D9E5F6" stop-opacity=".55"/><stop offset="1" stop-color="#E3ECF8" stop-opacity="0"/></radialGradient>
+<radialGradient id="fgPad"><stop offset="0" stop-color="#FBE6DA" stop-opacity=".95"/><stop offset="1" stop-color="#FBE6DA" stop-opacity="0"/></radialGradient>
+<clipPath id="fgClip"><path d="M540.4 407.6 C457.5 363.5 358.8 387.0 319.9 460.2 C281.0 533.3 316.7 628.4 399.6 672.4 L1724.0 1376.6 L1864.8 1111.8 Z"/></clipPath>
+</defs>
+<ellipse cx="470" cy="540" rx="470" ry="292" transform="rotate(14 470 540)" fill="url(#fgGlow)"/>
+<ellipse cx="470" cy="540" rx="505" ry="255" transform="rotate(14 470 540)" fill="url(#fgHaze)"/>
+<g fill="none" stroke="#FFFFFF" stroke-opacity=".82" stroke-width="1.2" transform="rotate(14 470 540)"><ellipse cx="470" cy="540" rx="24" ry="19.7"/><ellipse cx="470" cy="540" rx="48" ry="38.3"/><ellipse cx="470" cy="540" rx="72" ry="56.0"/><ellipse cx="470" cy="540" rx="96" ry="72.6"/><ellipse cx="470" cy="540" rx="120" ry="88.2"/><ellipse cx="470" cy="540" rx="144" ry="102.7"/><ellipse cx="470" cy="540" rx="168" ry="116.3"/><ellipse cx="470" cy="540" rx="192" ry="128.8"/><ellipse cx="470" cy="540" rx="216" ry="140.3"/><ellipse cx="470" cy="540" rx="240" ry="150.7"/><ellipse cx="470" cy="540" rx="264" ry="160.2"/><ellipse cx="470" cy="540" rx="288" ry="168.6"/><ellipse cx="470" cy="540" rx="324" ry="182.7"/><ellipse cx="470" cy="540" rx="364" ry="197.5"/><ellipse cx="470" cy="540" rx="410" ry="213.7"/><ellipse cx="470" cy="540" rx="462" ry="231.0"/></g>
+<ellipse cx="470" cy="540" rx="462" ry="231" transform="rotate(14 470 540)" fill="none" stroke="#C9A24A" stroke-opacity=".85" stroke-width="1.3"/>
+<path d="M540.4 407.6 C457.5 363.5 358.8 387.0 319.9 460.2 C281.0 533.3 316.7 628.4 399.6 672.4 L1724.0 1376.6 L1864.8 1111.8 Z" fill="#F2CBB4" stroke="#DBA086" stroke-opacity=".55" stroke-width="1.5"/>
+<g clip-path="url(#fgClip)">
+<path d="M540.4 407.6 C457.5 363.5 358.8 387.0 319.9 460.2 C281.0 533.3 316.7 628.4 399.6 672.4 L1724.0 1376.6 L1864.8 1111.8 Z" fill="none" stroke="#E0A78D" stroke-opacity=".42" stroke-width="16"/>
+<ellipse cx="460" cy="540" rx="250" ry="160" transform="rotate(14 470 540)" fill="url(#fgPad)"/>
+<g fill="none" stroke="#FFF7EC" stroke-opacity=".95" stroke-width="2" transform="rotate(14 470 540)"><ellipse cx="470" cy="540" rx="24" ry="19.7"/><ellipse cx="470" cy="540" rx="48" ry="38.3"/><ellipse cx="470" cy="540" rx="72" ry="56.0"/><ellipse cx="470" cy="540" rx="96" ry="72.6"/><ellipse cx="470" cy="540" rx="120" ry="88.2"/><ellipse cx="470" cy="540" rx="144" ry="102.7"/><ellipse cx="470" cy="540" rx="168" ry="116.3"/><ellipse cx="470" cy="540" rx="192" ry="128.8"/><ellipse cx="470" cy="540" rx="216" ry="140.3"/><ellipse cx="470" cy="540" rx="240" ry="150.7"/><ellipse cx="470" cy="540" rx="264" ry="160.2"/><ellipse cx="470" cy="540" rx="288" ry="168.6"/><ellipse cx="470" cy="540" rx="324" ry="182.7"/><ellipse cx="470" cy="540" rx="364" ry="197.5"/><ellipse cx="470" cy="540" rx="410" ry="213.7"/><ellipse cx="470" cy="540" rx="462" ry="231.0"/></g>
+</g>
+<g fill="none" stroke="#DDA48A" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"><path d="M705.0 800.9 Q731.4 679.0 858.3 610.6"/><path d="M775.7 838.4 Q802.0 716.5 929.0 648.1"/></g>
+<g class="stage-dust"></g>
+</svg>
     <div class="star-list">
-      <button class="star is-center" type="button" data-id="about" data-side="top" aria-haspopup="dialog" aria-label="关于我"><svg class="spark" viewBox="-14 -14 28 28" width="34" height="34" aria-hidden="true"><path d="M0,-13C1.2,-4.5 4.5,-1.2 13,0C4.5,1.2 1.2,4.5 0,13C-1.2,4.5 -4.5,1.2 -13,0C-4.5,-1.2 -1.2,-4.5 0,-13Z"/></svg><span class="star-label"><small></small>关于我</span></button>
-      <button class="star" type="button" data-id="chengfeng" data-ring="390" data-angle="-120" data-side="left" aria-haspopup="dialog" aria-label="乘风2026"><svg class="spark" viewBox="-14 -14 28 28" width="26" height="26" aria-hidden="true"><path d="M0,-13C1.2,-4.5 4.5,-1.2 13,0C4.5,1.2 1.2,4.5 0,13C-1.2,4.5 -4.5,1.2 -13,0C-4.5,-1.2 -1.2,-4.5 0,-13Z"/></svg><span class="star-label"><small>02</small>乘风2026</span></button>
-      <button class="star" type="button" data-id="honor" data-ring="320" data-angle="-62" data-side="top" aria-haspopup="dialog" aria-label="共创之夜"><svg class="spark" viewBox="-14 -14 28 28" width="26" height="26" aria-hidden="true"><path d="M0,-13C1.2,-4.5 4.5,-1.2 13,0C4.5,1.2 1.2,4.5 0,13C-1.2,4.5 -4.5,1.2 -13,0C-4.5,-1.2 -1.2,-4.5 0,-13Z"/></svg><span class="star-label"><small>03</small>共创之夜</span></button>
-      <button class="star" type="button" data-id="curating" data-ring="390" data-angle="38" data-side="left" aria-haspopup="dialog" aria-label="策展协助"><svg class="spark" viewBox="-14 -14 28 28" width="26" height="26" aria-hidden="true"><path d="M0,-13C1.2,-4.5 4.5,-1.2 13,0C4.5,1.2 1.2,4.5 0,13C-1.2,4.5 -4.5,1.2 -13,0C-4.5,-1.2 -1.2,-4.5 0,-13Z"/></svg><span class="star-label"><small>04</small>策展协助</span></button>
-      <button class="star" type="button" data-id="universe" data-ring="320" data-angle="150" data-side="left" aria-haspopup="dialog" aria-label="指尖宇宙"><svg class="spark" viewBox="-14 -14 28 28" width="26" height="26" aria-hidden="true"><path d="M0,-13C1.2,-4.5 4.5,-1.2 13,0C4.5,1.2 1.2,4.5 0,13C-1.2,4.5 -4.5,1.2 -13,0C-4.5,-1.2 -1.2,-4.5 0,-13Z"/></svg><span class="star-label"><small>01</small>指尖宇宙</span></button>
+      <button class="star is-center" type="button" style="--i:about" data-id="about" data-side="top" aria-haspopup="dialog" aria-label="关于我"><svg class="spark" viewBox="-14 -14 28 28" width="34" height="34" aria-hidden="true"><path d="M0,-13C1.2,-4.5 4.5,-1.2 13,0C4.5,1.2 1.2,4.5 0,13C-1.2,4.5 -4.5,1.2 -13,0C-4.5,-1.2 -1.2,-4.5 0,-13Z"/></svg><span class="star-label"><small></small>关于我</span></button>
+      <button class="star" type="button" style="--i:universe" data-id="universe" data-ring="462" data-angle="-90" data-side="top" aria-haspopup="dialog" aria-label="指尖宇宙"><svg class="spark" viewBox="-14 -14 28 28" width="26" height="26" aria-hidden="true"><path d="M0,-13C1.2,-4.5 4.5,-1.2 13,0C4.5,1.2 1.2,4.5 0,13C-1.2,4.5 -4.5,1.2 -13,0C-4.5,-1.2 -1.2,-4.5 0,-13Z"/></svg><span class="star-label"><small>01</small>指尖宇宙</span></button>
+      <button class="star" type="button" style="--i:chengfeng" data-id="chengfeng" data-ring="324" data-angle="-150" data-side="top" aria-haspopup="dialog" aria-label="乘风2026"><svg class="spark" viewBox="-14 -14 28 28" width="26" height="26" aria-hidden="true"><path d="M0,-13C1.2,-4.5 4.5,-1.2 13,0C4.5,1.2 1.2,4.5 0,13C-1.2,4.5 -4.5,1.2 -13,0C-4.5,-1.2 -1.2,-4.5 0,-13Z"/></svg><span class="star-label"><small>02</small>乘风2026</span></button>
+      <button class="star" type="button" style="--i:honor" data-id="honor" data-ring="324" data-angle="-42" data-side="right" aria-haspopup="dialog" aria-label="共创之夜"><svg class="spark" viewBox="-14 -14 28 28" width="26" height="26" aria-hidden="true"><path d="M0,-13C1.2,-4.5 4.5,-1.2 13,0C4.5,1.2 1.2,4.5 0,13C-1.2,4.5 -4.5,1.2 -13,0C-4.5,-1.2 -1.2,-4.5 0,-13Z"/></svg><span class="star-label"><small>03</small>共创之夜</span></button>
+      <button class="star" type="button" style="--i:curating" data-id="curating" data-ring="324" data-angle="118" data-side="left" aria-haspopup="dialog" aria-label="策展协助"><svg class="spark" viewBox="-14 -14 28 28" width="26" height="26" aria-hidden="true"><path d="M0,-13C1.2,-4.5 4.5,-1.2 13,0C4.5,1.2 1.2,4.5 0,13C-1.2,4.5 -4.5,1.2 -13,0C-4.5,-1.2 -1.2,-4.5 0,-13Z"/></svg><span class="star-label"><small>04</small>策展协助</span></button>
     </div>
     <ul class="stage-fallback" aria-label="星点对应的内容">
       <li><a href="../about.html">雷文仪</a></li><li><a href="../works/chengfeng.html">《乘风2026》录制日观众流转</a></li><li><a href="../works/honor.html">王者荣耀共创之夜 · 节目统筹</a></li><li><a href="../works/curating.html">从策展概念到开幕</a></li><li><a href="../works/universe.html">指尖宇宙 · 交互式个人星图</a></li>
@@ -72,11 +91,10 @@
     <a class="link-arrow"></a>
   </div>
 </dialog>
-<script type="application/json" id="starData">{"about": {"tag": "关于我", "en": "about me", "zh": "雷文仪", "meta": "综艺演艺执行 × 活动策划 × 艺术策展", "text": "岭南大学艺术科技与商业硕士在读，书法学本科。参与综艺节目录制、晚会节目统筹与展览策展协助，习惯把流程和人的体验先想清楚。", "img": "../assets/img/life-720.webp", "alt": "雷文仪生活照", "href": "../about.html", "link": "认识我 →"}, "chengfeng": {"tag": "作品 02", "en": "Ride the Wind 2026", "zh": "《乘风2026》录制日观众流转", "meta": "导演组实习生 · 2026.03 – 06", "text": "参与 15 场直播公演录制执行，负责观众招募、现场入场与流转、艺人统筹与报销统筹，累计服务观众超 1 万人次，各环节零差错。", "img": "../assets/img/chengfeng-720.webp", "alt": "《乘风2026》录制现场", "href": "../works/chengfeng.html", "link": "查看完整作品 →"}, "honor": {"tag": "作品 03", "en": "Co-Creation Night 2026", "zh": "王者荣耀共创之夜 · 节目统筹", "meta": "演艺执行 · 2026.08 – 10", "text": "负责两个舞台节目的演员招募、筛选与现场对接，完成从报名初审、试镜评估到彩排与正式演出的全流程统筹。", "img": "../assets/img/honor-720.webp", "alt": "2026 王者荣耀共创之夜现场", "href": "../works/honor.html", "link": "查看完整作品 →"}, "curating": {"tag": "作品 04", "en": "from concept to opening", "zh": "从策展概念到开幕", "meta": "艺术助理 · 深圳两家艺术空间 · 2024.07", "text": "协助主题展览的策展、布展与灯光调整，协调作品点位，负责开幕与日常活动的摄影记录和藏品编目。", "img": "../assets/img/art-camera-720.webp", "alt": "展厅内持相机的雷文仪", "href": "../works/curating.html", "link": "查看完整作品 →"}, "universe": {"tag": "作品 01", "en": "my universe", "zh": "指尖宇宙 · 交互式个人星图", "meta": "交互设计与实现 · 2026.12", "text": "你正在体验的这件作品：掌纹被看作星轨，每段经历是一颗可以点亮的星。", "img": "../assets/img/palm.webp", "alt": "掌心插画与星轨", "href": "../works/universe.html", "link": "查看设计过程 →"}}</script>
+<script type="application/json" id="starData">{"about": {"tag": "关于我", "en": "about me", "zh": "雷文仪", "meta": "综艺演艺执行 × 活动策划 × 艺术策展", "text": "岭南大学艺术科技与商业硕士在读，书法学本科。参与综艺节目录制、晚会节目统筹与展览策展协助，习惯把流程和人的体验先想清楚。", "img": "../assets/img/life-720.webp", "alt": "雷文仪生活照", "href": "../about.html", "link": "认识我 →"}, "chengfeng": {"tag": "作品 02", "en": "Ride the Wind 2026", "zh": "《乘风2026》录制日观众流转", "meta": "导演组实习生 · 2026.03 – 06", "text": "参与 15 场直播公演录制执行，负责观众招募、现场入场与流转、艺人统筹与报销统筹，累计服务观众超 1 万人次，各环节零差错。", "img": "../assets/img/chengfeng-720.webp", "alt": "《乘风2026》录制现场", "href": "../works/chengfeng.html", "link": "查看完整作品 →"}, "honor": {"tag": "作品 03", "en": "Co-Creation Night 2026", "zh": "王者荣耀共创之夜 · 节目统筹", "meta": "演艺执行 · 2026.08 – 10", "text": "负责两个舞台节目的演员招募、筛选与现场对接，完成从报名初审、试镜评估到彩排与正式演出的全流程统筹。", "img": "../assets/img/honor-720.webp", "alt": "2026 王者荣耀共创之夜现场", "href": "../works/honor.html", "link": "查看完整作品 →"}, "curating": {"tag": "作品 04", "en": "from concept to opening", "zh": "从策展概念到开幕", "meta": "艺术助理 · 深圳两家艺术空间 · 2024.07", "text": "协助主题展览的策展、布展与灯光调整，协调作品点位，负责开幕与日常活动的摄影记录和藏品编目。", "img": "../assets/img/art-camera-720.webp", "alt": "展厅内持相机的雷文仪", "href": "../works/curating.html", "link": "查看完整作品 →"}, "universe": {"tag": "作品 01", "en": "my universe", "zh": "指尖宇宙 · 交互式个人星图", "meta": "交互设计与实现 · 2026.12", "text": "你正在体验的这件作品：指纹的纹路向外延伸成星轨，每段经历是一颗可以点亮的星。", "img": "../assets/img/palm.webp", "alt": "掌心插画与星轨", "href": "../works/universe.html", "link": "查看设计过程 →"}}</script>
 <script src="../js/universe.js"></script>
 
       <figcaption style="margin-top:var(--s-4)">指尖宇宙 · 2026 · 网页交互</figcaption>
-      <div class="todo"><b>待补充</b><span>15–20 秒录屏（MP4，放在 assets/video/universe.mp4），展示点击星点与卡片展开的过程。</span></div>
     </div>
   </div>
 </section>
@@ -87,26 +105,27 @@
     <p class="sec-note">用户洞察 → 草图 → 交互逻辑 / 执行流程 → 关键参数或调试记录。</p>
     <div class="process">
 <article class="step reveal"><h3>用户洞察</h3><p>作品集首页的访客通常在十秒内决定是否继续往下看。课程评审需要快速找到作品，潜在合作方想先知道「你是谁、做过什么」。传统导航把这两件事分开：先读简介，再进作品列表。</p><p>我希望入口本身就是一件作品：访客的第一次点击已经是在看内容，而不是在找菜单。</p></article>
-<article class="step reveal"><h3>草图</h3><p>草图确定了三件事：手掌居中偏右，星轨沿指根方向倾斜，卡片固定在左上方展开、不遮挡掌心。</p><figure class="figure"><svg class="sketch" viewBox="0 0 800 420" role="img" aria-labelledby="skT skD">
-<title id="skT">指尖宇宙草图</title><desc id="skD">画布中偏右是手掌轮廓与同心椭圆，左侧是标题与卡片区域</desc>
+<article class="step reveal"><h3>草图</h3><p>草图确定了三件事：从整只手推近到一个指腹，指纹的纹路向外延伸成星轨，卡片固定在左上方展开、不遮挡指腹。</p><figure class="figure"><svg class="sketch" viewBox="0 0 800 420" role="img" aria-labelledby="skT skD">
+<title id="skT">指尖宇宙草图</title><desc id="skD">画布右侧是从右下伸向中心的指腹与同心椭圆纹路，左侧是标题与卡片区域</desc>
 <g fill="none" stroke="#7C5A18" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 4">
 <rect x="300" y="20" width="470" height="380" rx="8"/>
-<path d="M430 300c-10-40 5-90 10-120 3-16 12-20 15-3l6 50 8-120c2-20 14-22 16-3l6 116 14-136c3-20 15-19 16 0l2 138 16-110c3-18 14-17 15 2l4 118c1 30-8 70-22 96"/>
-<ellipse cx="520" cy="235" rx="60" ry="30" transform="rotate(-24 520 235)"/>
-<ellipse cx="520" cy="235" rx="120" ry="60" transform="rotate(-24 520 235)"/>
-<ellipse cx="520" cy="235" rx="185" ry="92" transform="rotate(-24 520 235)"/>
+<path d="M560 210c-30-40-10-110 50-120s120 30 110 90l180 220"/>
+<ellipse cx="615" cy="190" rx="30" ry="22" transform="rotate(14 615 190)"/>
+<ellipse cx="615" cy="190" rx="75" ry="48" transform="rotate(14 615 190)"/>
+<ellipse cx="615" cy="190" rx="125" ry="70" transform="rotate(14 615 190)"/>
+<ellipse cx="615" cy="190" rx="180" ry="92" transform="rotate(14 615 190)"/>
 <rect x="40" y="60" width="220" height="190" rx="8"/>
-<line x1="260" y1="150" x2="470" y2="220"/>
+<line x1="260" y1="150" x2="560" y2="200"/>
 </g>
 <g fill="#A9822F">
-<circle cx="520" cy="235" r="6"/><circle cx="404" cy="318" r="6"/><circle cx="620" cy="196" r="6"/><circle cx="392" cy="212" r="6"/><circle cx="690" cy="300" r="6"/>
+<circle cx="615" cy="190" r="6"/><circle cx="615" cy="98" r="6"/><circle cx="480" cy="140" r="6"/><circle cx="760" cy="160" r="6"/><circle cx="492" cy="290" r="6"/>
 </g>
 <g font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="20" fill="#7C5A18">
-<text x="60" y="100">my universe</text><text x="560" y="150">stars</text><text x="330" y="370">orbit −24°</text>
+<text x="60" y="100">my universe</text><text x="560" y="60">stars on ridges</text><text x="330" y="370">fingerprint = orbits</text>
 </g>
 </svg></figure></article>
-<article class="step reveal"><h3>交互逻辑</h3><ul><li>默认：星点缓慢闪烁，标签常驻，不用悬停也能知道每颗星是什么。</li><li>悬停或键盘聚焦：星点放大到 1.3 倍并旋转 20°。</li><li>点击或回车：打开卡片，焦点移入卡片；链接指向完整的作品页。</li><li>关闭：右上角 ×、Esc 键或点击卡片外的遮罩，焦点回到刚才的星点。</li><li>没有 JavaScript：显示一组文字链接列表，内容不丢失。</li></ul></article>
-<article class="step reveal"><h3>关键参数</h3><ul><li>画布 1000 × 1100，星轨中心 (533, 673)，倾角 −24°。</li><li>六条星轨半径 110 – 460，纵轴为横轴的 0.5 倍。</li><li>星点位置由「半径 + 角度」计算，新增经历只需加一组参数。</li><li>卡片宽 420px；桌面固定在左侧，移动端居中弹出。</li><li>动效 280ms，缓动 cubic-bezier(.2,.7,.2,1)，只动 transform 与 opacity；系统开启「减少动效」时关闭闪烁与位移动画。</li></ul></article>
+<article class="step reveal"><h3>交互逻辑</h3><ul><li>开场：整只手用 1.5 秒推近到指腹，指纹从 0.3 倍放大到 1，星点随后依次出现。</li><li>默认：星点缓慢闪烁，标签常驻，不用悬停也能知道每颗星是什么。</li><li>悬停或键盘聚焦：星点放大到 1.3 倍并旋转 20°。</li><li>点击或回车：打开卡片，焦点移入卡片；链接指向完整的作品页。</li><li>关闭：右上角 ×、Esc 键或点击卡片外的遮罩，焦点回到刚才的星点。</li><li>没有 JavaScript 或系统开启「减少动效」：跳过开场，直接呈现指腹与星点，并保留一组文字链接。</li></ul></article>
+<article class="step reveal"><h3>关键参数</h3><ul><li>画布 1000 × 1100，纹路中心 (470, 540)，倾角 14°。</li><li>16 条纹路，横轴半径 24 – 462，纵轴比例从 0.82 收到 0.50。</li><li>星点位置由「半径 + 角度」计算，新增经历只需加一组参数。</li><li>开场 1500ms，星点在 1200ms 后每 110ms 出现一颗。</li><li>卡片宽 420px；桌面固定在左侧，移动端居中弹出。</li></ul></article>
     </div>
   </div>
 </section>
@@ -115,7 +134,7 @@
   <div class="container">
     <h2><span class="no">03</span><span class="en">summary</span>200 字总结</h2>
     <div class="summary reveal">
-<p>《指尖宇宙》是我为个人作品集设计的交互式开场。手掌插画的掌心被处理成一片星域：六条椭圆星轨以掌心为中心倾斜排布，四颗星对应四件作品，掌心的星是「关于我」。访客点击星点时，卡片在掌心上方展开，先给语境，再引导进入完整作品。</p><p>技术上只用了 SVG、CSS 与少量原生 JavaScript，星点位置由中心点、倾角和半径三个参数计算，之后增删经历不用重新排版。整站按移动优先布局，从 320px 手机到桌面共用一套结构。</p>    </div>
+<p>《指尖宇宙》是我为个人作品集设计的交互式开场。镜头从整只手推近到指腹，指纹的纹路向外延伸成星轨，四颗星落在轨道上对应四件作品，指腹中心的星是「关于我」。访客点击星点时，卡片在旁边展开，先给语境，再引导进入完整作品。</p><p>技术上只用 SVG、CSS 与少量原生 JavaScript，纹路与星点位置由中心点、倾角和半径三个参数计算，之后增删经历不用重新排版。整站按移动优先布局，手机和桌面共用一套结构。</p>    </div>
   </div>
 </section>
 

@@ -62,6 +62,8 @@ git push
 - 首页开场动画：`css/style.css` 里的 `palmZoom` / `artIn` / `starIn`，时长与延迟可调。
 
 - 文案与页面结构都在 `_src/build.py`，改完运行 `python3 _src/build.py` 重新生成 HTML。
+- **改过文案后必须再运行 `python3 _src/subset_fonts.py`**：中文字体是按站内用字裁剪的（每个字重一个文件，约 100 KB），新加的字如果不在裁剪范围里会显示成系统字体。需要 `pip install fonttools brotli`，以及 `npm i @fontsource/noto-sans-sc` 后把它的 `files` 目录作为参数传入。
+- 字体只保留 Noto Sans SC 300 / 400 / 500 与 Cormorant Garamond 500（正体、斜体），文件在 `assets/fonts/`。
 - 颜色、字体、间距在 `css/style.css` 顶部的 `:root` 里。
 - 指腹与指纹纹路是 `_src/build.py` 里 `finger_svg()` 生成的静态 SVG；星点位置由 `STARS`（纹路半径、角度、标签方向）控制，参数在 `js/universe.js` 顶部。
 

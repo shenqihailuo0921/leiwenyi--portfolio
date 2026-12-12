@@ -20,7 +20,7 @@ def esc(s):
 def head(b, title, desc, depth_root='.'):
     fonts = ''.join(
         f'<link rel="stylesheet" href="{b}assets/fonts/{f}">'
-        for f in ('cormorant.css', 'noto-sans-sc-300.css', 'noto-sans-sc-400.css', 'noto-sans-sc-500.css'))
+        for f in ('cormorant.css', 'noto-sans-sc.css'))
     return f'''<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -35,6 +35,8 @@ def head(b, title, desc, depth_root='.'):
 <meta name="theme-color" content="#F7E6D2">
 <link rel="icon" href="{b}assets/favicon.svg" type="image/svg+xml">
 {fonts}
+<link rel="preload" as="font" type="font/woff2" href="{b}assets/fonts/noto-sans-sc-300.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="{b}assets/fonts/cormorant/cormorant-garamond-latin-500-italic.woff2" crossorigin>
 <link rel="stylesheet" href="{b}css/style.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -244,9 +246,9 @@ def index():
     b = ''
     works = [
         ('universe', 'my universe', '指尖宇宙', '交互式个人星图 · 交互设计与实现 · 2026.12', 'palm.webp', True),
-        ('chengfeng', 'Ride the Wind 2026', '《乘风2026》录制日观众流转', '流程设计 · 导演组实习生 · 2026.03 – 06', 'chengfeng.webp', False),
-        ('honor', 'Co-Creation Night 2026', '王者荣耀共创之夜 · 节目统筹', '演艺执行 · 两个舞台节目 · 2026.08 – 10', 'honor.webp', False),
-        ('curating', 'from concept to opening', '从策展概念到开幕', '展览协助 · 深圳两家艺术空间 · 2024.07', 'art-camera.webp', False),
+        ('chengfeng', 'Ride the Wind 2026', '《乘风2026》录制日观众流转', '流程设计 · 导演组实习生 · 2026.03 – 06', 'chengfeng-720.webp', False),
+        ('honor', 'Co-Creation Night 2026', '王者荣耀共创之夜 · 节目统筹', '演艺执行 · 两个舞台节目 · 2026.08 – 10', 'honor-720.webp', False),
+        ('curating', 'from concept to opening', '从策展概念到开幕', '展览协助 · 深圳两家艺术空间 · 2024.07', 'art-camera-720.webp', False),
     ]
     cards = ''
     for n, (slug, en, zh, meta, img, star) in enumerate(works, 1):
@@ -325,9 +327,9 @@ def works_index():
     b = '../'
     items = [
         ('universe', 'my universe', '指尖宇宙', '交互式个人星图', '交互设计与实现 · 2026.12', 'palm.webp', True, '个人作品集的开场交互。手掌插画上叠着六条星轨，四颗星对应四件作品，掌心的星是「关于我」。'),
-        ('chengfeng', 'Ride the Wind 2026', '《乘风2026》录制日观众流转', '流程设计', '导演组实习生 · 2026.03 – 06', 'chengfeng.webp', False, '把观众入场与流转的工作整理成可以逐步点击的流程说明，参与 15 场直播公演录制执行。'),
-        ('honor', 'Co-Creation Night 2026', '王者荣耀共创之夜 · 节目统筹', '演艺执行', '两个舞台节目 · 2026.08 – 10', 'honor.webp', False, '从演员招募、试镜评估到彩排与正式演出的全流程统筹。'),
-        ('curating', 'from concept to opening', '从策展概念到开幕', '展览协助', '深圳两家艺术空间 · 2024.07', 'art-vip.webp', False, '策展、布展与灯光调整，作品点位协调，开幕接待与导览，摄影记录与藏品编目。'),
+        ('chengfeng', 'Ride the Wind 2026', '《乘风2026》录制日观众流转', '流程设计', '导演组实习生 · 2026.03 – 06', 'chengfeng-720.webp', False, '把观众入场与流转的工作整理成可以逐步点击的流程说明，参与 15 场直播公演录制执行。'),
+        ('honor', 'Co-Creation Night 2026', '王者荣耀共创之夜 · 节目统筹', '演艺执行', '两个舞台节目 · 2026.08 – 10', 'honor-720.webp', False, '从演员招募、试镜评估到彩排与正式演出的全流程统筹。'),
+        ('curating', 'from concept to opening', '从策展概念到开幕', '展览协助', '深圳两家艺术空间 · 2024.07', 'art-vip-720.webp', False, '策展、布展与灯光调整，作品点位协调，开幕接待与导览，摄影记录与藏品编目。'),
     ]
     rows = ''
     for n, (slug, en, zh, kind, meta, img, star, text) in enumerate(items, 1):
@@ -507,7 +509,7 @@ def w_chengfeng():
                      for img, w, h, cls, cap in trace)
     showcase = f'''      <div class="showcase-split">
         <figure class="lead">
-          <img src="../assets/img/chengfeng.webp" alt="《乘风2026》录制现场" width="1284" height="1924">
+          <img src="../assets/img/chengfeng-720.webp" alt="《乘风2026》录制现场" width="1284" height="1924">
           <figcaption>《乘风2026》录制现场，2026。</figcaption>
         </figure>
         <div class="showcase-flow">
@@ -562,7 +564,7 @@ def w_honor():
     ]
     showcase = f'''      <div class="showcase-split">
         <figure class="lead">
-          <img src="../assets/img/honor.webp" alt="2026 王者荣耀共创之夜现场，手持演职证" width="958" height="1278">
+          <img src="../assets/img/honor-720.webp" alt="2026 王者荣耀共创之夜现场，手持演职证" width="958" height="1278">
           <figcaption>2026 王者荣耀共创之夜现场（十一周年庆典）。</figcaption>
         </figure>
         <div class="showcase-flow">
@@ -613,8 +615,8 @@ def w_curating():
         f'<li><a href="{url}" target="_blank" rel="noopener noreferrer"><b>{title}</b><span>{meta} · 微信公众号 ↗</span></a></li>'
         for title, meta, url in ARTICLES)
     showcase = f'''      <div class="photo-grid">
-        <figure class="wide"><img src="../assets/img/art-vip.webp" alt="2024 年 7 月，深圳宏艺空间展览现场" width="1707" height="1280"><figcaption>2024 年 7 月，深圳 · 宏艺空间。</figcaption></figure>
-        <figure class="wide"><img src="../assets/img/art-camera.webp" alt="展厅内手持相机的雷文仪" width="1440" height="960"><figcaption>展厅内的摄影记录。</figcaption></figure>
+        <figure class="wide"><img src="../assets/img/art-vip-720.webp" alt="2024 年 7 月，深圳宏艺空间展览现场" width="1707" height="1280"><figcaption>2024 年 7 月，深圳 · 宏艺空间。</figcaption></figure>
+        <figure class="wide"><img src="../assets/img/art-camera-720.webp" alt="展厅内手持相机的雷文仪" width="1440" height="960"><figcaption>展厅内的摄影记录。</figcaption></figure>
       </div>
       <h3 class="sub">展览推文</h3>
       <ul class="link-list">
